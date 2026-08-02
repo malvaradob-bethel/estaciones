@@ -88,7 +88,7 @@ html, body { height:100%; font-family:var(--font); background:var(--bg0); color:
 .bpill-f.am.on { background:rgba(240,180,41,.15); border-color:var(--yel); color:var(--yel); }
 .bpill-f.vhf.on { background:rgba(79,142,247,.15); border-color:var(--acc); color:var(--acc); }
 .bpill-f.uhf.on { background:rgba(155,89,182,.15); border-color:var(--pur); color:var(--pur); }
-.bpill-f.om.on { background:rgba(230,126,34,.15); border-color:#e67e22; color:#e67e22; }
+.bpill-f.tdt.on { background:rgba(26,188,156,.15); border-color:#1abc9c; color:#1abc9c; }
 
 /* SEARCH */
 .srch { padding:8px 14px; border-bottom:1px solid var(--line); }
@@ -175,7 +175,7 @@ html, body { height:100%; font-family:var(--font); background:var(--bg0); color:
 .bpill.am { color:var(--yel); background:rgba(240,180,41,.1); }
 .bpill.vhf { color:var(--acc); background:rgba(79,142,247,.1); }
 .bpill.uhf { color:var(--pur); background:rgba(155,89,182,.1); }
-.bpill.om { color:#e67e22; background:rgba(230,126,34,.1); }
+.bpill.tdt { color:#1abc9c; background:rgba(26,188,156,.1); }
 .frq { font-family:var(--mono); color:var(--acc); font-size:11px; font-weight:600; }
 .nc { font-family:var(--mono); color:var(--t2); font-size:11px; }
 .tact { display:flex; gap:4px; }
@@ -825,7 +825,7 @@ body.is-visitante #informe-btn{ display:none !important; }
       <div class="fgroup"><label>BANDA *</label>
         <select id="f-ban">
           <option value="">Seleccionar...</option>
-          <option>FM</option><option>AM</option><option>VHF</option><option>UHF</option><option>OM</option>
+          <option>FM</option><option>AM</option><option>VHF</option><option>UHF</option><option>TDT</option>
         </select>
       </div>
       <div class="fgroup"><label>FRECUENCIA</label><input id="f-fre" placeholder="ej: 97.3 MHz"></div>
@@ -1032,7 +1032,7 @@ body.is-visitante #informe-btn{ display:none !important; }
       <button class="bpill-f am on" data-b="AM" onclick="toggleB(this)">AM</button>
       <button class="bpill-f vhf on" data-b="VHF" onclick="toggleB(this)">VHF</button>
       <button class="bpill-f uhf on" data-b="UHF" onclick="toggleB(this)">UHF</button>
-      <button class="bpill-f om on" data-b="OM" onclick="toggleB(this)">OM</button>
+      <button class="bpill-f tdt on" data-b="TDT" onclick="toggleB(this)">TDT</button>
       <button class="bpill-f cable" id="pill-cable" onclick="toggleCable(this)" title="Mostrar cableoperadores de Peru">CABLE</button>
     </div>
     <div class="srch"><input type="text" id="srch" placeholder="Buscar localidad, departamento..." oninput="applyF()"></div>
@@ -1052,28 +1052,11 @@ body.is-visitante #informe-btn{ display:none !important; }
       <div class="fg" id="fg"></div>
     </div>
 
-  <div id="off-bd" onclick="closeOffSheet()"></div>
-  <div id="off-sheet">
-    <div class="off-sheet-h">
-      <div class="off-sheet-title">&#128194; Importar datos</div>
-      <button class="off-sheet-close" onclick="closeOffSheet()">&#x2715;</button>
-    </div>
-    <div class="off-sheet-body">
-      <div id="off-meta" class="off-meta">Cargando...</div>
-      <input type="file" id="off-est-file" accept=".csv,text/csv" style="display:none" onchange="offEstFile(this.files[0]); this.value='';">
-      <input type="file" id="off-cable-file" accept=".csv,text/csv" style="display:none" onchange="offCableFile(this.files[0]); this.value='';">
-      <button class="off-btn net" onclick="cargarDesdeGitHub(true)">&#8635; Actualizar en linea (GitHub)</button>
-      <button class="off-btn est" onclick="document.getElementById('off-est-file').click()">&#128194; Cargar Estaciones (CSV)</button>
-      <button class="off-btn cable" onclick="document.getElementById('off-cable-file').click()">&#128194; Cargar Cableros (CSV)</button>
-      <button class="off-btn dl" onclick="offDownload()">&#8615; Descargar ultima version</button>
-      <div id="off-status" class="off-status"></div>
-    </div>
-  </div>
   <div id="main">
     <div id="topbar">
       <button id="tog" onclick="toggleSB()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button><button class="about-trigger" onclick="openAbout()" title="Acerca de"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
-      <button id="btn-import" onclick="openOffSheet()" title="Importar / descargar datos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button><button id="btn-sim" onclick="toggleSimM()" title="Simulación de cobertura"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="11" x2="12" y2="21"/><circle cx="12" cy="9" r="1.6" fill="currentColor" stroke="none"/><path d="M8.8 6.2a4.5 4.5 0 0 1 6.4 0"/><path d="M6.4 4a8 8 0 0 1 11.2 0"/></svg></button>
-      <div id="net-badge" class="net-badge">⏳ --</div>
+      
+      <div id="net-badge" class="net-badge" onclick="cargarDesdeGitHub(true)" title="Toca para volver a cargar los datos" style="cursor:pointer">⏳ --</div>
       <div class="topright">
         
         <div class="map-style-tabs" id="map-style-tabs">
@@ -1420,7 +1403,7 @@ loadUsers();
 
 // Estado global
 var ALL=[], FILTERED=[], ZONE='ALL', SF='ALL';
-var BANDAS = {FM:true,AM:true,VHF:true,UHF:true,OM:true};
+var BANDAS = {FM:true,AM:true,VHF:true,UHF:true,TDT:true};
 var SEL=null, MAP=null, BASE_LAYER=null, SAT_LAYER=null, MLIST=[];
 var SB_OPEN=true, PENDING=null, CONFIRM_CB=null, EDIT_ID=null, CUR_USER=null;
 var SF_AA=true, SF_FA=true, SF_NI=true; // multi-select state filters
@@ -1731,12 +1714,15 @@ function setSF(f){
   document.getElementById('box-ni').classList.toggle('on',SF_NI);
   applyF();
 }
+// muestra TDT donde el dato dice OM, igual que en el escritorio
+function bandLabel(b){ return bandKey(b)==='TDT' ? 'TDT' : (b||''); }
 function bandKey(ban){
   var b=(ban||'').toUpperCase();
   if(b.indexOf('UHF')>=0) return 'UHF';
   if(b.indexOf('VHF')>=0) return 'VHF';
+  if(b.indexOf('TDT')>=0) return 'TDT';
   if(b.indexOf('FM')>=0)  return 'FM';
-  if(b.indexOf('OM')>=0)  return 'OM';
+  if(b.indexOf('OM')>=0)  return 'TDT';
   if(b.indexOf('AM')>=0)  return 'AM';
   return (b.split(/[\s\/]/)[0]||'');
 }
@@ -1768,7 +1754,7 @@ function renderList(){
     h+='<div class="si'+(SEL===s.id?' on':'')+'" onclick="selStation(\''+s.id+'\')">'+
       '<div class="sdot" style="background:'+c+';box-shadow:0 0 5px '+c+'60"></div>'+
       '<div class="sinfo"><div class="sname">'+s.loc+'</div>'+
-      '<div class="smeta">'+s.dep+' &middot; '+s.ban+' '+s.fre+'</div></div>'+
+      '<div class="smeta">'+s.dep+' &middot; '+bandLabel(s.ban)+' '+s.fre+'</div></div>'+
       '<span class="sbadge '+bc(e)+'">'+e+'</span></div>';
   });
   el.innerHTML=h;
@@ -1828,7 +1814,7 @@ function selStation(id){
   try{var _fe=document.getElementById('ficha');if(_fe)_fe.style.setProperty('border-top','3px solid '+sc(estOf(s)),'important');}catch(e){}
   document.getElementById('fn').textContent=s.loc+' - '+s.dep;
   var rows=[
-    ['BANDA',s.ban],['FRECUENCIA',s.fre],
+    ['BANDA',bandLabel(s.ban)],['FRECUENCIA',s.fre],
     ['ESTADO','<span class="sbadge '+bc(estOf(s))+'" style="font-size:12px">'+estOf(s)+'</span>'],
     ['PRESBITERIO',s.pre||'-'],['ZONA',s.zone],['RESPONSABLE',s.res||'-'],
     ['POTENCIA',s.pot||'-'],['ENCARGADO',s.enc||'-'],['NIVEL',s.niv||'-'],['COORDS',s.lat?s.lat.toFixed(5)+', '+s.lng.toFixed(5):'Sin coordenadas']
@@ -1841,42 +1827,7 @@ function selStation(id){
     var ultBlock='<div class="ult-act"><div class="ult-act-h">\uD83D\uDCCC ULTIMA ACTUALIZACION'+(ultDate?(' \u00B7 '+ultDate):'')+'</div><div class="ult-act-t">'+esc(ultText.trim())+'</div></div>';
     fg = ultBlock + fg;
   }
-  fg = fg + galeriaHtml(s) + docButtonHtml(s) + kmzButtonHtml(s);
-  // Render events history
-  var eventsHtml='';
-  var isAdmin=CUR_USER&&CUR_USER.role==='admin';
-  var evArr=s.events&&s.events.length?s.events:[];
-  // If no events but has legacy inc text, show it
-  if(!evArr.length&&(s.inc||s.mot)){
-    var legacyText=(s.inc||s.mot||'').trim();
-    evArr=[{date:'',user:'Importado',text:legacyText}];
-  }
-  if(evArr.length){
-    var evItems='';
-    evArr.forEach(function(ev,idx){
-      evItems+='<div style="padding:8px 10px;background:var(--bg2);border-radius:6px;margin-bottom:6px;border-left:3px solid '+(idx===0?'var(--acc)':'var(--line2)')+'">'+
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
-          '<span style="font-size:10px;font-family:var(--mono);color:var(--acc);font-weight:600">'+ev.user+'</span>'+
-          '<div style="display:flex;align-items:center;gap:8px">'+
-            '<span style="font-size:10px;font-family:var(--mono);color:var(--t2)">'+ev.date+'</span>'+
-            (isAdmin&&s.events&&s.events.length?'<button class="del-inc-btn" data-sid="'+s.id+'" data-idx="'+idx+'" style="background:none;border:none;color:var(--red);font-size:11px;cursor:pointer;padding:0" title="Eliminar">&#x2715;</button>':'')+ 
-          '</div>'+
-        '</div>'+
-        '<div style="font-size:12px;color:var(--t1);line-height:1.5;word-break:break-word">'+ev.text+'</div>'+
-      '</div>';
-    });
-    eventsHtml='<div class="finc" style="border:none;padding:0;margin-top:8px">'+
-      '<div class="fk" style="margin-bottom:6px">BITACORA DE INCIDENCIAS ('+evArr.length+')</div>'+
-      evItems+
-    '</div>';
-  }
-  if(!SHOWCASE) fg+=eventsHtml;
   document.getElementById('fg').innerHTML=fg;
-  // Attach delete-incidencia handlers
-  document.getElementById('fg').onclick=function(e){
-    var btn=e.target.closest('.del-inc-btn');
-    if(btn) delIncidencia(btn.getAttribute('data-sid'), parseInt(btn.getAttribute('data-idx')));
-  };
   document.getElementById('ficha').classList.add('on');
   if(s.lat&&s.lng&&MAP){
     MAP.flyTo([s.lat,s.lng],13,{duration:1.1});
@@ -2143,7 +2094,7 @@ function mkPopup(s){
   var c=sc(s.est);
   var isAdmin=CUR_USER&&CUR_USER.role==='admin';
   return '<div class="pp-title">'+s.loc+'</div>'+
-    [['DPTO',s.dep],['BANDA',s.ban],['FREC.',s.fre],['ESTADO',s.est],['PRESB.',s.pre||'-']]
+    [['DPTO',s.dep],['BANDA',bandLabel(s.ban)],['FREC.',s.fre],['ESTADO',s.est],['PRESB.',s.pre||'-']]
     .map(function(p){
       return '<div class="pp-row"><span class="pp-k">'+p[0]+'</span>'+
         '<span class="pp-v" style="'+(p[0]==='ESTADO'?'color:'+c:'')+'">'+p[1]+'</span></div>';
@@ -2232,7 +2183,7 @@ function bubbleContent(s){
   ult=(ult||'').trim();
   if(ult.length>80) ult=ult.slice(0,80)+'\u2026';
   return '<div class="cb-inner" onclick="bubbleTap(\''+s.id+'\')">'+
-    '<div class="cb-head">'+esc(s.loc)+' \u00B7 '+esc(s.ban)+'</div>'+
+    '<div class="cb-head">'+esc(s.loc)+' \u00B7 '+esc(bandLabel(s.ban))+'</div>'+
     (ult?'<div class="cb-txt">'+esc(ult)+'</div>':'')+'</div>';
 }
 function openStBubbles(list, latlng){
@@ -2274,7 +2225,7 @@ function renderMarkers(){
   });
 }
 // ── TABLA ──
-function bpC(b){ var bn=(b||'').split(/[\s\/]/)[0]; return {FM:'fm',AM:'am',VHF:'vhf',UHF:'uhf',OM:'om'}[bn]||''; }
+function bpC(b){ var bn=(b||'').split(/[\s\/]/)[0]; return {FM:'fm',AM:'am',VHF:'vhf',UHF:'uhf',OM:'tdt',TDT:'tdt'}[bn]||''; }
 function renderTable(){ /* tablas desactivadas: móvil es solo-mapa */ }
 
 function delRow(id,name){
@@ -2334,7 +2285,7 @@ function openIncModal(id){
   var sid=id||SEL; if(!sid) return;
   var s=null; for(var i=0;i<ALL.length;i++){if(ALL[i].id===sid){s=ALL[i];break;}}
   if(!s) return;
-  document.getElementById('inc-station-name').textContent=s.loc+' - '+s.dep+' ('+s.ban+' '+s.fre+')';
+  document.getElementById('inc-station-name').textContent=s.loc+' - '+s.dep+' ('+bandLabel(s.ban)+' '+s.fre+')';
   document.getElementById('inc-text').value='';
   document.getElementById('inc-text').setAttribute('data-sid',sid);
   document.getElementById('inc-user-name').textContent=CUR_USER?CUR_USER.name:'Usuario';
@@ -2398,7 +2349,7 @@ function openHist(id){
   var s=null; for(var i=0;i<ALL.length;i++){if(ALL[i].id===sid){s=ALL[i];break;}}
   if(!s) return;
   document.getElementById('hist-title').textContent='Historial de Incidencias';
-  document.getElementById('hist-subtitle').textContent=s.loc+' - '+s.dep+' ('+s.ban+' '+s.fre+')';
+  document.getElementById('hist-subtitle').textContent=s.loc+' - '+s.dep+' ('+bandLabel(s.ban)+' '+s.fre+')';
   var isAdmin=CUR_USER&&CUR_USER.role==='admin';
   var evArr=s.events&&s.events.length?s.events:[];
   // legacy
