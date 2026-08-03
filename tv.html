@@ -764,6 +764,31 @@ body.is-visitante .freg{ display:none; }
 .sname{ font-size:14.5px; }
 #srch{ font-size:13.5px; }
 .ztab{ font-size:12.5px; }
+
+/* ============================================================
+   AJUSTE PARA TELEVISOR
+   El panel se ve a varios metros: los tamanos de 9-13px del
+   original resultan ilegibles y el gris tenue no llega al
+   contraste minimo (3.07 sobre el fondo). Se agranda el panel
+   lateral y se aclaran los textos secundarios.
+   ============================================================ */
+:root{
+  --t2:#8a93ab;          /* 3.07 -> 5.55 de contraste */
+  --sw:430px;            /* algo mas ancho para el texto grande */
+}
+#sb .bname { font-size:19px; letter-spacing:1.2px; }
+#sb .bsub  { font-size:12px; letter-spacing:1.6px; }
+#sb .sbox .v { font-size:34px; }
+#sb .sbox .l { font-size:12px; letter-spacing:1.2px; color:var(--t1); }
+#sb .ztab { font-size:15px; padding:9px 4px; }
+#sb .bpill-f { font-size:13px; padding:6px 13px; }
+#sb .srch input { font-size:16px; padding:11px 14px; }
+#sb .sname { font-size:18px; }
+#sb .smeta { font-size:14px; color:var(--t1); }
+#sb .sbadge { font-size:13px; padding:3px 9px; }
+#sb .si { padding-top:10px; padding-bottom:10px; }
+/* el cursor del control remoto por encima de todo */
+#sb { z-index:1; }
 </style>
 </head>
 <body>
